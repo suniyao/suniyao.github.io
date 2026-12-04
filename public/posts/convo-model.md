@@ -1,5 +1,5 @@
 ---
-title: 耻问
+title: 恥問
 subtitle: on the geometry of conversations, friendship, and the cost of one's time
 date: "2026-05-24"
 cover: "/posts/images/convo.png"
@@ -46,7 +46,7 @@ which makes me think: what is the point of a friendship where you can only be si
 
 i have been slowly reconnecting with people / friends i met in the olympiad training camp back in 2022, but i think most of them have become pretty different from me and i've been lowk thinking of _re-evaluating_ our friendship, of what this can bring to us, to me.
 
-last december i felt not much socially dead because i reconnected to some of them, and i thought it's good that we can all share our college lives, even if one of my closest friends told me that they are “hella boring talking to”. i dont understand what that means, but then i noticed it myself after a few weeks — the coversation had narrowed down to: studying, their studying lives, what content they are currently learning, whether they went to the library to grind or not, etc. they still ask me how i was doing, but i think the reason is more clear, it's less of a “how u doinggggg” check-in but more of a type of 猎奇 — a kind of detached curiosity abt my intl college studying life and secretly trying to make sure we are on the same pace.
+last december i felt not much socially dead because i reconnected to some of them, and i thought it's good that we can all share our college lives, even if one of my closest friends told me that they are “hella boring talking to”. i dont understand what that means, but then i noticed it myself after a few weeks — the coversation had narrowed down to: studying, their studying lives, what content they are currently learning, whether they went to the library to grind or not, etc. they still ask me how i was doing, but i think the reason is more clear, it's less of a “how u doinggggg” check-in but more of a type of 獵奇 — a kind of detached curiosity abt my intl college studying life and secretly trying to make sure we are on the same pace.
 
 or maybe another example would be more explicit. my other friend kept asking me how it is like in the US, whether shooting and terrorist attack happen every day. i told her its not that bad but she does not even believe in me who is physically here, but rather to trust some [influencer on bilibili who vlogged herself hanging around at shady block of LA downtown and talking to homeless and people with gun](https://www.bilibili.com/video/BV1nQwxzhEoV). then what is the point of asking me? are u seeking for actual firsthand experience, or you have a pre-determined answer and was just hoping me to verify what you thought?
 
@@ -54,11 +54,11 @@ or maybe another example would be more explicit. my other friend kept asking me 
 
 ### a defense of getting ghosted by experienced poeple
 
-based on this framework, i also think it's completely reasonable for people who are more experienced or older to ghost, and i feel super grateful for the roles in my life that are more experienced but still give me insights — ultimately, there is actually only an ε > 0 chance that it will be a double-sided info transfer, and most of the time it will just be the elder person helping out and giving out info.
+based on this framework, i also think it's completely reasonable for people who are more experienced or older to ghost, and i feel super grateful for the roles in my life that are more experienced but still give me insights — ultimately, there is actually only an $\varepsilon > 0$ chance that it will be a double-sided info transfer, and most of the time it will just be the elder person helping out and giving out info.
 
 i also think people should keep a higher bar, a common “rigor”, when reaching out to people to get information — please, at least get some of the information on your own, or stop asking questions that are so simple that you can simply search or ask any ai. don't ask me questions like “is tomato fried egg” legit as an english translation for 番茄炒蛋 or why my code is wrong as if im ur chatgpt and the error is simply just you didn't realize python takes input() as a string and u were assigning a thing to the 2nd character of a string — either stop completely vibing and at least know some basics, or just keep on vibing and ask ai this question because they are capable to solve this trivial question.
 
-there is a phrase “不恥下問” — don't be ashamed to ask those below you. i claim it should be flipped. people should instead just in general 耻问, feel some shame before asking, not out of pride, but out of respect for other's time. your question should remain valuable enough to justify taking someone's attention. especially when someone's more experienced than you.
+there is a phrase “不恥下問” — don't be ashamed to ask those below you. i claim it should be flipped. people should instead just in general 恥問, feel some shame before asking, not out of pride, but out of respect for other's time. your question should remain valuable enough to justify taking someone's attention. especially when someone's more experienced than you.
 
 ---
 

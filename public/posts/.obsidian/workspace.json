@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "ross-24-reflection.md",
+                "file": "convo-model.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "ross-24-reflection"
+              "title": "convo-model"
             }
           }
         ]
@@ -188,6 +188,7 @@
   },
   "active": "ab135b1fb79a4724",
   "lastOpenFiles": [
+    "ross-24-reflection.md",
     "ross-23-reflection.md",
     "gravityless-raindrops-on-the-window.md",
     "convo-model.md",
@@ -203,7 +204,6 @@
     "telegram-cloud-photo-size-5-6125183393931661695-x.jpg",
     "telegram-cloud-photo-size-5-6125183393931661579-x.jpg",
     "telegram-cloud-photo-size-5-6125183393931661580-y.jpg",
-    "ross-24-reflection.md",
     "first-yr-reflection.md",
     "Aurora DEX 15分钟 BTC 期权量化模型引擎进化里程碑.md",
     "Demo Meeting.md",
