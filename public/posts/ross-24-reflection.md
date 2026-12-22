@@ -1,6 +1,7 @@
 ---
 title: "Ross '24 reflection"
 subtitle: "$2 \\in \\mathbb{Z}$"
+subtitleText: "2 ∈ ℤ"
 date: "2024-07-28"
 cover: "/posts/images/galois.png"
 ---

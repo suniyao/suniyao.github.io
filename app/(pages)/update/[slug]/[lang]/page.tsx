@@ -1,4 +1,10 @@
+import { postMetadata } from '@/lib/postMetadata';
 import PostPage from '../page';
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string; lang: string }> }) {
+  const { slug, lang } = await params;
+  return postMetadata(slug, lang);
+}
 
 export function generateStaticParams({ params }: { params: { slug: string } }) { return params.slug === 'endless-rain' ? [{ lang: 'en' }, { lang: 'trch' }] : []; }
 
