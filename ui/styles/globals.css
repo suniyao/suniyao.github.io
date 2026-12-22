@@ -12,7 +12,7 @@
 :root {
   color-scheme: light;
   --heading-font: "EB Garamond", var(--post-chinese), Georgia, serif;
-  --post-chinese: "Songti SC", "Songti TC", SimSun, "Noto Serif CJK SC", "Cactus Classical Serif";
+  --post-chinese: "Songti SC", "Noto Serif SC", "Songti TC", SimSun, "Noto Serif CJK SC";
   --background: #FFFDF8;
   --accent: #A33F38;
   --foreground: #221f1d;
@@ -22,7 +22,18 @@
 }
 
 :is(:lang(zh-Hant), :lang(zh-TW), :lang(zh-HK), :lang(zh-MO)) {
-  --post-chinese: "Songti TC", "Songti SC", PMingLiU, "Noto Serif CJK TC", "Cactus Classical Serif";
+  --post-chinese: "Songti TC", "Noto Serif TC", "Songti SC", PMingLiU, "Noto Serif CJK TC";
+}
+
+/* Use the bundled faces first on touchscreens, even if a partial system font exists. */
+@media (max-width: 767px), (pointer: coarse) {
+  :root {
+    --post-chinese: "Noto Serif SC", "Songti SC", "Noto Serif TC", SimSun;
+  }
+
+  :is(:lang(zh-Hant), :lang(zh-TW), :lang(zh-HK), :lang(zh-MO)) {
+    --post-chinese: "Noto Serif TC", "Songti TC", "Noto Serif SC", PMingLiU;
+  }
 }
 
 article [lang|="zh"] {

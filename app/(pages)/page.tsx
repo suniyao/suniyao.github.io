@@ -37,7 +37,7 @@ export default function Home() {
               Besides academic interests, I also enjoy
               <li>listening to music of diverse genre <CustomLink href="https://forms.gle/kpRzsb7AGki6TLdJ6">(give me music recs!)</CustomLink></li>
               <li>making/contributing to <CustomLink href="https://github.com/suniyao/Overleaf-LaTeX-Suite">lil</CustomLink> <CustomLink href="https://github.com/ly05010419/MacNativeGames">interesting</CustomLink> <CustomLink href="https://github.com/suniyao/obsidian-graphene">projects</CustomLink> </li>
-              <li className="relative">playing random songs on the piano with my <Sidenote note="(never perfect 😔)">relative pitch</Sidenote></li>
+              <li className="relative">playing random songs on the piano with my (never perfect 😔) relative pitch</li>
               <li><CustomLink href={"/update"}>randomly updating</CustomLink> on recent life</li>
               <li><s>tweaking on very detailed non-important things</s></li>
               <li>badminton</li>

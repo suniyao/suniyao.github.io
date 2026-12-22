@@ -221,6 +221,20 @@
   margin-block: 1.35em;
 }
 
+@media (max-width: 639px) {
+  /* Leave 24px on each side after the page and article padding. */
+  .postColumn[data-post="endless-rain"]:lang(zh) {
+    margin-inline: -2.25rem;
+    max-width: none;
+  }
+
+  .postColumn[data-post="endless-rain"]:lang(zh) .reactMarkDown > p {
+    font-size: 17px;
+    line-height: 1.8;
+    font-weight: 400;
+  }
+}
+
 .postColumn[data-post="endless-rain"] blockquote {
   display: grid;
   gap: 0.8rem;

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import "@fontsource/noto-serif-sc/400.css";
+import "@fontsource/noto-serif-tc/400.css";
 import "@/ui/styles/globals.css";
 import NavBar from "@/components/NavBar";
 import { Analytics } from "@vercel/analytics/next"

@@ -9,6 +9,8 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@fontsource/noto-serif-sc": "^5.3.2",
+    "@fontsource/noto-serif-tc": "^5.3.2",
     "@vercel/analytics": "^1.6.1",
     "fs": "^0.0.1-security",
     "gray-matter": "^4.0.3",
