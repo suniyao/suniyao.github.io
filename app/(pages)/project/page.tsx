@@ -64,7 +64,7 @@ export default function Project(){
         </Card>
       </div>
 
-      <div className={`${geologica.className} text-gray-400 flex flex-col font-semibold text-[30px] sm:text-[50px] md:text-[60px] lg:text-[80px] mt-15`}>
+      <div className={`${geologica.className} text-gray-600 dark:text-gray-400 flex flex-col font-semibold text-[30px] sm:text-[50px] md:text-[60px] lg:text-[80px] mt-15`}>
         ON ICE
       </div>
       <div className="columns-1 md:columns-2 lg:columns-3 gap-6 sm:gap-8 md:gap-10 mt-6 sm:mt-8 md:mt-10 w-full">

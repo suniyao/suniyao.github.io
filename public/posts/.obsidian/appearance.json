@@ -1,3 +1,4 @@
 {
-  "textFontFamily": "spectral"
+  "textFontFamily": "spectral,Songti SC",
+  "showRibbon": true
 }

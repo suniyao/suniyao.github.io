@@ -1,15 +1,14 @@
 'use client'
 import { geologica } from "@/ui/fonts";
-import PopUp from "@/components/PopUp";
+import Sidenote from "@/components/Sidenote";
 import { TypeAnimation } from "react-type-animation";
 import { CustomLink } from "@/components/Links";
-import Image from "next/image";
 import Socials from "@/components/Socials";
 export default function Home() {
   return (
-    <div>
+    <div className="max-w-3xl">
       {/* Name Section */}
-      <div className={`${geologica.className} flex flex-col font-semibold text-[55px] sm:text-[60px] md:text-[80px] lg:text-[100px]`}>
+      <div className={`${geologica.className} flex flex-col font-semibold text-[min(14vw,55px)] sm:text-[60px] md:text-[80px] lg:text-[100px]`}>
         <div>
           <TypeAnimation
             preRenderFirstString={true}
@@ -24,68 +23,28 @@ export default function Home() {
             repeat={Infinity}
           />
         </div>
-        <div className="text-gray-400 -translate-y-6 sm:-translate-y-10 md:-translate-y-15 flex flex-row gap-2 sm:gap-3 md:gap-5">
+        <div className="text-[#897873] dark:text-gray-400 -translate-y-6 sm:-translate-y-10 md:-translate-y-15 flex flex-row gap-2 sm:gap-3 md:gap-5">
           <div>YAO</div>
-          <div>:&#41;</div>
+          <div className="text-[#897873] dark:text-gray-400">:&#41;</div>
         </div>
       </div>
 
-      
+      <div className="w-full min-w-0 text-[16px] sm:text-[18px] md:text-[20px]">
+        <div>
+          <p>Hi! I'm Stephanie, currently a sophomore at the University of California, Berkeley, interested in math, computer science, and physics. Thanks for stopping by!</p>
 
-      <div className="flex flex-col lg:grid lg:grid-cols-2 gap-8 lg:gap-12">
-        <div className="w-full min-w-0 text-[16px] sm:text-[18px] md:text-[20px]">
-          <div>
-            <p>Hi! I'm Stephanie, currently a sophomore at the University of California, Berkeley, interested in math, computer science, and physics. Thanks for stopping by!</p>
-
-              <ul className="list-disc list-inside mt-4 space-y-1">
-                Besides academic interests, I also enjoy
-                <li>listening to music of diverse genre (<CustomLink href="https://forms.gle/kpRzsb7AGki6TLdJ6">give me music recs!)</CustomLink></li>
-                <li>contributing to the open-source community with <CustomLink href="https://github.com/ly05010419/MacNativeGames">useful</CustomLink> <CustomLink href="https://github.com/suniyao/Overleaf-LaTeX-Suite">tools</CustomLink></li>
-                <li>badminton</li>
-                <li><CustomLink href={"/update"}>updating</CustomLink> on recent life</li>
-                <li>playing random songs on the piano with my <PopUp note="(never perfect 😔)">relative pitch</PopUp></li>
-              </ul>
-          </div>
-          <div className="mt-6 sm:mt-10">
-            <Socials />
-          </div>
-
-          {/* Image First on Mobile */}
-          <div className="flex justify-center lg:hidden mb-6">
-            <div className="relative cursor-pointer max-w-full w-full">
-              <Image src={"/image.png"} alt="sleepy kitty" width={500} height={500} className="rounded-lg w-full h-auto"/>
-            </div>
-          </div>
-
+            <ul className="list-disc list-inside mt-4 space-y-1">
+              Besides academic interests, I also enjoy
+              <li>listening to music of diverse genre <CustomLink href="https://forms.gle/kpRzsb7AGki6TLdJ6">(give me music recs!)</CustomLink></li>
+              <li>making/contributing to <CustomLink href="https://github.com/suniyao/Overleaf-LaTeX-Suite">lil</CustomLink> <CustomLink href="https://github.com/ly05010419/MacNativeGames">interesting</CustomLink> <CustomLink href="https://github.com/suniyao/obsidian-graphene">projects</CustomLink> </li>
+              <li className="relative">playing random songs on the piano with my <Sidenote note="(never perfect 😔)">relative pitch</Sidenote></li>
+              <li><CustomLink href={"/update"}>randomly updating</CustomLink> on recent life</li>
+              <li><s>tweaking on very detailed non-important things</s></li>
+              <li>badminton</li>
+            </ul>
         </div>
-        
-        {/* Image for Desktop Only */}
-        <div className="hidden lg:flex min-w-0 w-full justify-end">
-          <div className="relative group lg:-top-45 cursor-pointer w-full max-w-[500px]">
-            <Image src={"/image.png"} alt="sleepy kitty" width={500} height={500} className="rounded-lg w-full h-auto"/>
-            {/* <Image 
-              src={"/about.png"} 
-              alt="on Brooklyn Bridge, photo taken on Jul 26, 2025" 
-              width={500} 
-              height={1000} 
-              className="rounded-lg group-hover:opacity-0 transition-opacity duration-300"
-            />
-            <video 
-              className="absolute inset-0 rounded-lg object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-              width={500}
-              height={1000}
-              loop
-              muted
-              playsInline
-              onMouseEnter={(e) => e.currentTarget.play()}
-              onMouseLeave={(e) => {
-                e.currentTarget.pause();
-                e.currentTarget.currentTime = 0;
-              }}
-              >
-              <source src="/live.mp4" type="video/mp4" />
-            </video> */}
-          </div>
+        <div className="mt-6 sm:mt-10">
+          <Socials />
         </div>
       </div>
     </div>

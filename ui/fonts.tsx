@@ -4,7 +4,7 @@ export const openSans = localFont({
   src: './fonts/open-sans-latin.woff2',
   weight: '400 600',
   display: 'swap',
-  fallback: ['Arial', 'sans-serif'],
+  fallback: ['Arial', 'Songti SC', 'Songti TC', 'SimSun', 'Noto Serif CJK SC', 'sans-serif'],
 });
 
 export const geologica = localFont({

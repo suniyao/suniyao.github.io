@@ -44,39 +44,21 @@ If you prefer the current flat structure, that still works!
 
 ---
 
-## 🖼️ Image Captions - New Syntax
+## Images in Obsidian and on the website
 
-### ✅ NEW WAY (Native Markdown)
+Save images in the vault’s `images/` folder. In a post at the vault root, use standard Markdown.
 
-Instead of using HTML divs, you can now use standard markdown with the title text:
-
-```markdown
-![Description of image](https://example.com/image.jpg "This is the caption that appears below!")
+```md
+![Estimated chance of getting work authorization in time](images/cpt-market.png)
 ```
 
-The text after the URL in quotes becomes your caption automatically.
+The site uses the description as a caption for standalone images. Leave the brackets empty to omit the caption. To use different alt text and caption, add a quoted title.
 
-### Examples:
-
-**Before (HTML way):**
-```markdown
-[![](https://example.com/image.jpg)](https://example.com/image.jpg)
-<div class="caption">
-This is my caption
-</div>
+```md
+![Line chart of daily estimates](images/cpt-market.png "Estimates from Nov 6 to Dec 18")
 ```
 
-**After (Markdown way):**
-```markdown
-![My image](https://example.com/image.jpg "This is my caption")
-```
-
-**For clickable images with captions:**
-```markdown
-[![My image](https://example.com/thumb.jpg "Click to see larger")](https://example.com/full.jpg)
-```
-
----
+Obsidian embeds like `![[cpt-market.png]]` and `![[images/cpt-market.png]]` also work. The site looks for bare image filenames inside `images/`. Existing absolute paths and external URLs still work.
 
 ## 🎨 Caption Styling
 

@@ -12,9 +12,7 @@ but later, she asked for a coffee chat, connected on linkedin, found my discord 
 
 — which is slightly strange, because i don't think of myself as someone who dislikes talking. i actually enjoy conversations a lot. if anything, i tend to “yap” when i feel like it. i had similar conversation with someone who have similar background and shared my insights on applying to espr and summer camps. so it made me pause and ask: what exactly changed here? why did this interaction feel different?
 
----
-
-### extraction problem
+## extraction problem
 
 part of it is probably emotional residue from the college application process. i have a strong aversion to how everything that people do are not for self-growth or fun or just the joy of helping out, but a cornerstone to college applications, and how quickly everything can be considered as something they can optimize, extract value from, or convert into resume language. being asked to reinterpret rat camp experiences[^1], through that lens felt like being pulled back into a mindset i never fully agreed with.
 
@@ -27,10 +25,7 @@ in some cases, information exchange is embedded in reciprocity. even if the exch
 but in other cases, the exchange is closer to extraction in a structural sense: one person is positioned as a source of usable content, and the other as a consumer of it. the interaction is framed by utility rather than relation. this start to feel heavier especially when the topic of information transfer is rather something that produces no positive feedback to the source.
 
 so the discomfort wasn't really about the question itself. it was about the kind of social geometry it implied.
-
----
-
-### applying this to friendship
+## applying this to friendship
 
 i think this framework also maps onto friendship, though noisier.
 
@@ -50,9 +45,7 @@ last december i felt not much socially dead because i reconnected to some of the
 
 or maybe another example would be more explicit. my other friend kept asking me how it is like in the US, whether shooting and terrorist attack happen every day. i told her its not that bad but she does not even believe in me who is physically here, but rather to trust some [influencer on bilibili who vlogged herself hanging around at shady block of LA downtown and talking to homeless and people with gun](https://www.bilibili.com/video/BV1nQwxzhEoV). then what is the point of asking me? are u seeking for actual firsthand experience, or you have a pre-determined answer and was just hoping me to verify what you thought?
 
----
-
-### a defense of getting ghosted by experienced poeple
+## a defense of getting ghosted by experienced poeple
 
 based on this framework, i also think it's completely reasonable for people who are more experienced or older to ghost, and i feel super grateful for the roles in my life that are more experienced but still give me insights — ultimately, there is actually only an $\varepsilon > 0$ chance that it will be a double-sided info transfer, and most of the time it will just be the elder person helping out and giving out info.
 

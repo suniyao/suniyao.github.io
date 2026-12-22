@@ -1,32 +1,94 @@
-@import url('https://fonts.googleapis.com/css2?family=Baskervville+SC:wght@400..700&family=Cactus+Classical+Serif&family=Cormorant+SC:wght@300;400;500;600;700&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Spectral:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,200;1,300;1,400;1,500;1,600;1,700;1,800&family=Zen+Old+Mincho&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cactus+Classical+Serif&family=Spectral:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,200;1,300;1,400;1,500;1,600;1,700;1,800&family=Zen+Old+Mincho&display=swap');
 @import "tailwindcss";
 
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../fonts/eb-garamond-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --heading-font: "EB Garamond", var(--post-chinese), Georgia, serif;
+  --post-chinese: "Songti SC", "Songti TC", SimSun, "Noto Serif CJK SC", "Cactus Classical Serif";
+  --background: #FFFDF8;
+  --accent: #A33F38;
+  --foreground: #221f1d;
+  --muted-text: #655b56;
+  --rule: color-mix(in srgb, var(--accent) 32%, var(--background));
+  --tint: color-mix(in srgb, var(--accent) 4%, var(--background));
+}
+
+:is(:lang(zh-Hant), :lang(zh-TW), :lang(zh-HK), :lang(zh-MO)) {
+  --post-chinese: "Songti TC", "Songti SC", PMingLiU, "Noto Serif CJK TC", "Cactus Classical Serif";
+}
+
+article [lang|="zh"] {
+  font-family: 'Spectral', var(--post-chinese), serif;
 }
 
 @theme inline {
+  --color-muted: var(--muted-text);
+  --color-rule: var(--rule);
+  --color-accent: var(--accent);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #0a0a0a;
+  --accent: var(--foreground);
+  --foreground: #ededed;
+  --muted-text: #888;
+  --rule: #c8c8c8;
+}
+
+.heading-font {
+  font-family: var(--heading-font);
 }
 
 body {
+  font-family: Spectral, var(--post-chinese), Georgia, serif;
   background: var(--background);
   color: var(--foreground);
 }
 
-.link {
-  @apply hover:text-black dark:hover:text-white underline-offset-4 hover:underline transition-colors duration-200
+[data-theme="light"] ::selection {
+  background: #f3d6cd;
+  color: #401f1c;
+}
+
+[data-theme="light"] :focus-visible {
+  outline-color: var(--accent);
+}
+
+/* Draw both strokes on the same row, including when a link wraps. */
+.inline-link,
+.markdown-links a:not([data-footnote-ref], [data-footnote-backref], :has(img)) {
+  background-image:
+    linear-gradient(currentColor, currentColor),
+    repeating-linear-gradient(to right, currentColor 0 1px, transparent 1px 2px);
+  background-position: left bottom calc(.4em - 2px);
+  background-size: 0% 1px, 100% 1px;
+  background-repeat: no-repeat;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+
+  &:is(:hover, :focus-visible) {
+    color: var(--accent);
+    background-size: 100% 1px, 100% 1px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: background-size 300ms ease, color 160ms ease;
+  }
 }
 
 @keyframes shimmer {
@@ -76,7 +138,7 @@ body {
 .footnotes {
   margin: 30px;
   padding: 30px;
-  border: 1px solid #c8c8c8;
+  border: 1px solid var(--rule);
 }
 
 figure {
@@ -96,21 +158,11 @@ figcaption.caption,
   font-size: smaller;
   text-align: center;
   margin-top: 10px;
-  color: #888888;
-  font-family: 'Spectral','Cactus Classical Serif' , serif;
+  color: var(--muted-text);
+  font-family: 'Spectral', var(--post-chinese), serif;
 }
 
-figcaption.caption:lang(zh),
 figcaption.caption:lang(ja),
-.caption:lang(zh),
 .caption:lang(ja) {
   font-family: 'Zen Old Mincho', serif;
-}
-
-#footnote-label {
-  font-family: 'Cormorant SC', serif;
-}
-
-.date {
-  font-family: 'Baskervville SC','Cormorant SC', 'Spectral', serif;
 }

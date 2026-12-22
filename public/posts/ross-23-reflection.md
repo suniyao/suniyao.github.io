@@ -20,7 +20,7 @@ For dorm lectures, I nearly attended all of them. I feel that the dorm lectures 
 
 It is so nice being in Family 37, I like every member in my family. In general, we are friendly but also competitive. I always work with Jiya and Charles and another bunch of people in other families, forming a group and ranges in Room 002 and the third floor. Charles is helpful and harsh, but I take this as a challenge and a good way to improve my presentation skills. Jiya is friendly, thinking deeply of every single proof, making them rigorous. We always help each other by verifying whether our proofs are rigorous enough. Henry and Selina are generally not so outgoing, but they still provide good ideas when having family meetings. I feel really lucky having Connor as my counselor for Ross 2023, he has real enthusiasm for math. Compared to my high school math teacher, who mainly treats math as a tool to make a living, Connor seems to be more willing to discuss math, even if it's not related to number theory. He should be a flag for me to follow when I grow up and also make me have a consistent love for math. (I also want to share math at 2am, isn’t it just so cool?) He is always so excited when talking about interesting topics such as $p$-adic numbers during family meetings.
 
-![group photo](/posts/images/group.png)
+![group photo](images/group.png)
 
 To conclude, this is probably the best 6 weeks in my life, to continue the happiness of doing sets in Ross, I am planning to finish the sets and plus sets after Ross. And I am also really looking forward to being a JC in 2024.
 

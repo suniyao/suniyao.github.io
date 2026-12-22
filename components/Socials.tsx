@@ -3,7 +3,7 @@ import { FaGithub, FaInstagram, FaLinkedin, FaSpotify } from "react-icons/fa";
 
 export default function Socials() {
   return (
-    <div className="flex flex-row gap-4 sm:gap-5">
+    <div className="flex flex-row [&_a:hover]:text-accent [&_a:focus-visible]:text-accent gap-4 sm:gap-5">
       <a href="https://github.com/suniyao">
         <FaGithub size={22} className="sm:w-6 sm:h-6"/>
       </a>

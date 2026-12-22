@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cactus+Classical+Serif&family=Cormorant+SC:wght@300;400;500;600;700&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Spectral:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,200;1,300;1,400;1,500;1,600;1,700;1,800&family=Zen+Old+Mincho&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cactus+Classical+Serif&family=Cormorant+SC:wght@300;400;500;600;700&family=Spectral:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,200;1,300;1,400;1,500;1,600;1,700;1,800&family=Zen+Old+Mincho&display=swap');
 
 
 .reactMarkDown {
@@ -14,6 +14,7 @@
 }
 
 .postColumn {
+  min-width: 0;
   max-width: 48rem;
 }
 
@@ -31,15 +32,16 @@
   clear: both;
 }
 .reactMarkDown h2 {
-  font-family: 'Spectral', serif;
-  font-size: 25px;
+  font-family: 'Spectral', var(--post-chinese), serif;
+  font-size: 28px;
+  margin-top: 40px;
   font-style: normal;
-  border-bottom: 1px solid #c8c8c8;
+  border-bottom: 1px solid var(--rule);
   margin-bottom: 10px;
 }
 
 .reactMarkDown h3 {
-  font-family: 'Spectral', serif;
+  font-family: 'Spectral', var(--post-chinese), serif;
   font-size: 22px;
   font-weight: 600;
   line-height: 1.3;
@@ -62,11 +64,64 @@
   position: relative;
 }
 
+.tableScroll {
+  overflow-x: auto;
+  margin-block: 1.75rem;
+}
+
+.reactMarkDown :global(.katex-display) {
+  overflow-x: auto;
+  padding-block: 0.25em;
+}
+
+@media (max-width: 639px) {
+  .tableScroll {
+    margin-inline: -2.25rem;
+  }
+}
+
+.tableScroll table {
+  color: var(--foreground);
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Spectral', var(--post-chinese), serif;
+  font-size: clamp(0.925rem, 1.4vw, 1.025rem);
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1.4;
+  border-block: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
+}
+
+.tableScroll :is(th, td) {
+  padding: 0.55em clamp(0.5rem, 1.2vw, 1rem);
+  text-align: start;
+  min-width: 3rem;
+}
+
+.tableScroll td:first-child {
+  min-width: 4.5rem;
+}
+
+.tableScroll th {
+  font-weight: 600;
+  vertical-align: bottom;
+  text-wrap: balance;
+  background: color-mix(in srgb, var(--accent) 5%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+}
+
+.tableScroll tbody tr + tr {
+  border-top: 1px solid color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.tableScroll tbody tr:hover {
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+}
+
 .reactMarkDown img {
   display: block;
   margin-left: auto;
   margin-right: auto;
-  max-width: 400px;
+  max-width: min(100%, 400px);
   max-height: 50vh;
 }
 
@@ -82,48 +137,26 @@
 }
 
 .reactMarkDown p {
-  color: #c8c8c8; /* post text */
+  color: var(--foreground);
   font-size: 18px;
   margin-top: 0.8em;
   margin-bottom: 0.8em;
-  font-weight: 300;
+  font-weight: 400;
   font-style: normal;
   white-space: pre-wrap;
-  font-family: 'Spectral','Cactus Classical Serif', serif;
+  font-family: 'Spectral', var(--post-chinese), serif;
   position: relative;
 }
 
-.reactMarkDown a {
-  text-decoration-line: underline;
-  text-decoration-style: dotted;
-  text-underline-offset: 4px;
+.reactMarkDown :is([data-footnote-ref], [data-footnote-backref]) {
+  color: var(--muted-text);
+  transition: color 160ms ease;
 }
 
-.reactMarkDown a:hover {
-  text-decoration-style: wavy;
+.reactMarkDown :is([data-footnote-ref], [data-footnote-backref]):is(:hover, :focus-visible) {
+  color: var(--accent);
 }
 
-.reactMarkDown [data-footnote-ref],
-.reactMarkDown [data-footnote-backref],
-.reactMarkDown [data-footnote-ref]:hover,
-.reactMarkDown [data-footnote-backref]:hover {
-  text-decoration: none;
-}
-
-
-.reactMarkDown [data-footnote-ref] {
-  color: #6b7280;
-  transition: color 0.2s ease;
-}
-
-.reactMarkDown [data-footnote-ref]:hover {
-  color: #9ca3af;
-}
-
-
-.reactMarkDown [data-footnote-backref] {
-  color: #c8c8c8;
-}
 
 /* Add numbering before footnote list items, inline with content */
 /* Footnote list item styles */
@@ -144,8 +177,8 @@
   content: counter(footnote);
   counter-increment: footnote;
   margin-right: 0.5em;
-  color: #c8c8c8;
-  font-family: 'Cactus Classical Serif','Spectral', serif;
+  color: var(--muted-text);
+  font-family: 'Spectral', var(--post-chinese), serif;
   font-size: 0.95em;
   flex-shrink: 0;
   align-self: flex-start;
@@ -153,11 +186,8 @@
   top: 10px;
 }
 
-/* Use Zen Old Mincho for Chinese/Japanese footnote numbers */
-.reactMarkDown li[id^="user-content-fn-"]:lang(ja)::before,
-.reactMarkDown li[id^="user-content-fn-"]:lang(zh)::before,
-.reactMarkDown li[id^="user-content-fn-"]:lang(zh-CN)::before,
-.reactMarkDown li[id^="user-content-fn-"]:lang(zh-TW)::before {
+/* Use Zen Old Mincho for Japanese footnote numbers */
+.reactMarkDown li[id^="user-content-fn-"]:lang(ja)::before {
   font-family: 'Zen Old Mincho', serif;
 }
 
@@ -167,14 +197,62 @@
 }
 
 .reactMarkDown blockquote {
-  border-left: 3px solid #bdbdbd;
+  border-left: 3px solid var(--accent);
   margin-top: 1.6rem;
   margin-bottom: 1.6rem;
   padding-left: 20px;
 }
 
+/* Markdown hard breaks already include a <br> before the source newline. */
+.reactMarkDown blockquote p:has(br) {
+  white-space: normal;
+  line-height: 2.15;
+}
+
+.postColumn[data-post="endless-rain"]:not([lang="en"]) :is(h1, p) {
+  font-family: var(--post-chinese), serif;
+}
+
+.postColumn[data-post="endless-rain"] .reactMarkDown p {
+  line-height: 1.85;
+}
+
+.postColumn[data-post="endless-rain"] .reactMarkDown > p {
+  margin-block: 1.35em;
+}
+
+.postColumn[data-post="endless-rain"] blockquote {
+  display: grid;
+  gap: 0.8rem;
+  width: min(15rem, 100%);
+  margin: 1.75rem auto;
+  padding: 0;
+  border: 0;
+}
+
+.postColumn[data-post="endless-rain"] blockquote p {
+  margin: 0;
+  font-family: "Times New Roman", Times, serif;
+  font-weight: 400;
+  color: var(--foreground);
+  text-align: center;
+}
+
+.postColumn[data-post="endless-rain"] blockquote p:first-child {
+  text-align: left;
+}
+
+.postColumn[data-post="endless-rain"] blockquote p:last-child {
+  text-align: right;
+}
+
 .reactMarkDown hr {
-  color: #dddddd;
+  color: var(--rule);
+}
+
+.reactMarkDown section[data-footnotes] :global(.katex),
+.quickSidenote :global(.katex) {
+  font-size: 1em;
 }
 
 .quickSidenote {
@@ -247,15 +325,15 @@
     left: 0;
     right: 0;
     padding: 0rem 1.25rem;
-    border-left: 1px solid #999999;
-    background: #fff7ed;
-    color: #3f3f46;
-    font-family: 'Spectral','Cactus Classical Serif', serif;
+    border-left: 1px solid var(--accent);
+    background: var(--tint);
+    color: #453935;
+    font-family: 'Spectral', var(--post-chinese), serif;
     font-size: 1.05rem;
     font-weight: 400;
     line-height: 1.55;
     white-space: normal;
-    opacity: 0.6;
+    opacity: 0.9;
     transition: opacity 0.18s ease, transform 0.18s ease;
     z-index: 1;
   }
@@ -268,7 +346,7 @@
 
   .footnoteLabel {
     margin-right: 0.35rem;
-    color: #6b7280;
+    color: var(--accent);
     font-size: 0.92rem;
     font-weight: 600;
   }
@@ -286,6 +364,25 @@
   }
 }
 
+@media (max-width: 1024px) {
+  .reactMarkDown section[data-footnotes] {
+    margin: 2rem 0;
+    padding: 1rem 0;
+    border-inline: 0;
+  }
+
+  .reactMarkDown li[id^="user-content-fn-"] {
+    margin-inline: 0;
+  }
+
+  .reactMarkDown li[id^="user-content-fn-"] p {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: 1rem;
+    color: var(--foreground);
+  }
+}
+
 /* For responsive design */
 @media (max-width: 768px) {
   .reactMarkDown .image-row {
@@ -294,38 +391,52 @@
 }
 
 /* Dark mode support */
-@media (prefers-color-scheme: dark) {
-  .reactMarkDown [data-footnote-ref] {
-    color: #9ca3af;
-  }
-  .reactMarkDown [data-footnote-ref]:hover {
-    color: #d1d5db;
-  }
-  .reactMarkDown [data-footnote-backref] {
-    color: #888;
-  }
-  .reactMarkDown li[id^="user-content-fn-"] {
-    color: #c8c8c8;
-  }
-  .reactMarkDown li[id^="user-content-fn-"]::before {
-    color: #888;
-  }
-  .reactMarkDown blockquote {
-    border-left: 3px solid #888888;
-  }
-  .reactMarkDown hr {
-    color: #333333;
-  }
+:where([data-theme="dark"]) .reactMarkDown blockquote {
+  border-left-color: #888;
 }
 
-@media (min-width: 1025px) and (prefers-color-scheme: dark) {
-  .footnoteRail .quickSidenote {
-    border-color: #777777;
+:where([data-theme="dark"]) .tableScroll tbody tr:hover {
+  background: color-mix(in srgb, currentColor 6%, transparent);
+}
+
+:where([data-theme="dark"]) .reactMarkDown [data-footnote-ref]:hover {
+  color: #d1d5db;
+}
+
+:where([data-theme="dark"]) .reactMarkDown p {
+  color: #c8c8c8;
+  font-weight: 300;
+}
+
+:where([data-theme="dark"]) .reactMarkDown [data-footnote-ref] {
+  color: #9ca3af;
+}
+:where([data-theme="dark"]) .reactMarkDown [data-footnote-backref] {
+  color: #888;
+}
+:where([data-theme="dark"]) .reactMarkDown li[id^="user-content-fn-"] {
+  color: #c8c8c8;
+}
+:where([data-theme="dark"]) .reactMarkDown li[id^="user-content-fn-"]::before {
+  color: #888;
+}
+:where([data-theme="dark"]) .reactMarkDown hr {
+  color: #333333;
+}
+
+@media (min-width: 1025px) {
+  :where([data-theme="dark"]) .footnoteRail .quickSidenote {
+    border-color: #777;
+    opacity: 0.6;
     background: rgba(0, 0, 0, 0.08);
     color: #e4e4e7;
   }
 
-  .footnoteLabel {
+  :where([data-theme="dark"]) .footnoteRail .quickSidenoteActive {
+    opacity: 0.98;
+  }
+
+  :where([data-theme="dark"]) .footnoteLabel {
     color: #9ca3af;
   }
 }

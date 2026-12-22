@@ -16,14 +16,14 @@ type BlogProps = {
 export default function Blog({ id, date, title, subtitle, cover }: BlogProps) {
 
   return (
-    <div className="flex flex-col w-full max-w-245 px-3 sm:px-8 md:px-15 hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors py-4 sm:py-5 px-auto">
+    <div className="flex flex-col w-full max-w-245 px-3 sm:px-8 md:px-15 group hover:bg-accent/5 focus-within:bg-accent/5 dark:hover:bg-gray-800 dark:focus-within:bg-gray-800 transition-colors py-4 sm:py-5 px-auto">
       <div className="flex flex-col sm:flex-row justify-between gap-3 sm:gap-4">
         {/* left side */}
         <a key={id} href={`/update/${id}`} className="w-full sm:w-160 flex flex-col justify-between" >
           <div>
-            <div className="text-[16px] sm:text-[18px] md:text-base">{title}</div>
+            <div className="heading-font text-xl relative inline-block after:content-[''] after:absolute after:left-0 after:bottom-[-2px] after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:bg-accent dark:after:bg-current after:transition-transform after:duration-300 after:ease-out group-hover:after:scale-x-100 group-focus-within:after:scale-x-100 motion-reduce:after:transition-none sm:text-[1.45rem] font-medium leading-[1.15] tracking-[-0.015em]">{title}</div>
             {subtitle && (
-              <div className="text-gray-400 italic text-[13px] sm:text-[14px] md:text-[15px]">
+              <div className="text-muted dark:text-gray-400 heading-font mt-1.5 text-base sm:text-lg leading-relaxed">
                 <ReactMarkdown
                   remarkPlugins={[remarkMath]}
                   rehypePlugins={[rehypeKatex]}
@@ -36,7 +36,7 @@ export default function Blog({ id, date, title, subtitle, cover }: BlogProps) {
             )}
           </div>
           {/* date goes to the bottom */}
-          <div className="text-gray-500 text-xs sm:text-sm font-mono date mt-2 sm:mt-0">
+          <div className="text-muted dark:text-gray-500 text-xs sm:text-sm mt-2 sm:mt-0">
             {formatDate(date)}
           </div>
         </a>

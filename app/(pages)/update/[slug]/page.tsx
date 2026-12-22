@@ -1,7 +1,8 @@
 'use client'
+import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { useParams } from 'next/navigation';
-import ReactMarkdown from 'react-markdown';
+import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import remarkGfm from 'remark-gfm';
@@ -11,6 +12,14 @@ import 'katex/dist/katex.min.css';
 import style from '@/ui/styles/markdown-styles.module.css';
 import rehypeRaw from 'rehype-raw';
 import { remarkImageCaption } from '@/lib/remark-image-caption';
+
+const postComponents: Components = {
+  table: ({ children }) => (
+    <div className={style.tableScroll}>
+      <table>{children}</table>
+    </div>
+  ),
+};
 
 function collectFootnotes(markdown: string) {
   const lines = markdown.split('\n');
@@ -52,7 +61,7 @@ function collectFootnotes(markdown: string) {
 
 
 export default function BlogPostPage() {
-  const { slug } = useParams();
+  const { slug, lang } = useParams();
   const useBalancedLayout = true;
   const [content, setContent] = useState('');
   const [meta, setMeta] = useState(null);
@@ -67,7 +76,7 @@ export default function BlogPostPage() {
   useEffect(() => {
     async function fetchPost() {
       // Fetch markdown content from public folder
-      const contentResponse = await fetch(`/posts/${slug}.md`);
+      const contentResponse = await fetch(slug === "endless-rain" && (lang === "en" || lang === "trch") ? `/posts/endless-rain/${lang}.md` : `/posts/${slug}.md`);
       const markdownContent = await contentResponse.text();
 
       // Parse frontmatter using gray-matter
@@ -77,7 +86,7 @@ export default function BlogPostPage() {
       setContent(markdownBody);
     }
     fetchPost();
-  }, [slug]);
+  }, [slug, lang]);
 
   useEffect(() => {
     const articleEl = articleRef.current;
@@ -240,12 +249,18 @@ export default function BlogPostPage() {
       <div className={`w-full mx-auto px-3 sm:px-4 lg:px-0 ${style.desktopBleed} ${articleShellClass}`}>
         <div className={style.leftRailSpacer} aria-hidden="true" />
 
-        <div ref={postColumnRef} className={style.postColumn}>
-          {meta && (
+        <div
+          ref={postColumnRef}
+          className={style.postColumn}
+          lang={slug === 'endless-rain' ? (lang === 'en' ? 'en' : lang === 'trch' ? 'zh-Hant' : 'zh-Hans') : undefined}
+          data-post={slug}
+        >
+          {slug === 'endless-rain' && <nav aria-label="Language" className="mb-6 flex flex-wrap gap-4 text-sm"><Link href="/update/endless-rain" hrefLang="zh-Hans" lang="zh-Hans" aria-current={!lang ? 'page' : undefined} className="underline underline-offset-4 hover:text-accent aria-[current=page]:decoration-accent aria-[current=page]:font-semibold">简体中文</Link><Link href="/update/endless-rain/trch" hrefLang="zh-Hant" lang="zh-Hant" aria-current={lang === 'trch' ? 'page' : undefined} className="underline underline-offset-4 hover:text-accent aria-[current=page]:decoration-accent aria-[current=page]:font-semibold">繁體中文</Link><Link href="/update/endless-rain/en" hrefLang="en" lang="en" aria-current={lang === 'en' ? 'page' : undefined} className="underline underline-offset-4 hover:text-accent aria-[current=page]:decoration-accent aria-[current=page]:font-semibold">English</Link></nav>}
+        {meta && (
             <div className="mb-6 sm:mb-8">
-              <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold mb-3 sm:mb-4">{meta.title}</h1>
+              <h1 className="text-2xl sm:text-3xl md:text-4xl heading-font font-medium tracking-[-0.015em] mb-3 sm:mb-4">{meta.title}</h1>
               {meta.subtitle && (
-                <div className="text-gray-400 italic text-[16px] sm:text-[18px] md:text-[20px]">
+                <div className="markdown-links text-muted dark:text-gray-400 heading-font text-[16px] sm:text-[18px] md:text-[20px]">
                   <ReactMarkdown
                     remarkPlugins={[remarkMath]}
                     rehypePlugins={[rehypeKatex]}
@@ -256,13 +271,14 @@ export default function BlogPostPage() {
                   </ReactMarkdown>
                 </div>
               )}
-              <div className="text-gray-400 mt-3 sm:mt-5 date text-sm sm:text-base">{formatDate(meta.date)}</div>
+              <div className="text-muted dark:text-gray-400 mt-3 sm:mt-5 text-sm sm:text-base">{formatDate(meta.date)}</div>
             </div>
           )}
-          <article ref={articleRef} className={style.reactMarkDown}>
+          <article ref={articleRef} className={`markdown-links ${style.reactMarkDown}`}>
             <ReactMarkdown
               rehypePlugins={[rehypeKatex, rehypeRaw]}
               remarkPlugins={[remarkMath, remarkGfm, remarkImageCaption]}
+              components={postComponents}
             >
               {content}
             </ReactMarkdown>
@@ -270,7 +286,7 @@ export default function BlogPostPage() {
         </div>
 
         <aside className={style.footnoteRail} aria-label="Desktop footnotes">
-          <div ref={noteTrackRef} className={style.footnoteTrack} style={{ height: noteTrackHeight > 0 ? `${noteTrackHeight}px` : undefined }}>
+          <div ref={noteTrackRef} className={`markdown-links ${style.footnoteTrack}`} style={{ height: noteTrackHeight > 0 ? `${noteTrackHeight}px` : undefined }}>
             {Array.from(footnotes.entries()).map(([id, text]) => {
               const top = noteTopById[id];
               if (top === undefined) return null;
