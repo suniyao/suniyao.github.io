@@ -27,7 +27,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "endless-rain/en.md",
+                "file": "legacy/endless-rain.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -35,7 +35,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "en"
+              "title": "endless-rain"
             }
           },
           {
@@ -63,7 +63,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "endless-rain.md",
+                "file": "legacy/endless-rain.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -239,14 +239,15 @@
       "bases:Create new base": false
     }
   },
-  "active": "8c16fde6d5079280",
+  "active": "173faf10291648fb",
   "lastOpenFiles": [
-    "endless-rain.md",
-    "endless-rain/en.md",
-    "ross-23-reflection.md",
+    "legacy/i-know-its-16-but-dont-u-think-91.md",
+    "legacy/endless-rain.md",
     "gravityless-raindrops-on-the-window.md",
-    "endless-rain/trch.md",
-    "endless-rain",
+    "legacy/endless-rain/en.md",
+    "ross-23-reflection.md",
+    "legacy/endless-rain/trch.md",
+    "legacy/endless-rain",
     "145-per-email.md",
     "convo-model.md",
     "images/emails.png",
@@ -263,7 +264,6 @@
     "infinite-rain.md",
     "ross-24-reflection.md",
     "legacy/POSTS_GUIDE.md",
-    "legacy/i-know-its-16-but-dont-u-think-91.md",
     "legacy/chances-estimator.md",
     "chances-estimator.md",
     "fft_music.pdf.md",
