@@ -19,3 +19,10 @@ the workflow can publish them. The `suniyao.github.io` address is GitHub's
 default address for this repository, so it does not need a `CNAME` file or DNS
 records. GitHub Pages cannot run server endpoints; the old Spotify API has been
 removed.
+
+## Archiving posts
+
+Move the post's Markdown file and any matching translation folder into
+`public/posts/legacy/`. Run `npm run build` to export the active posts and
+exclude the archive from `out/`. Move both back to restore the original URLs.
+The archive remains in the repository and is accessible on the local dev server.

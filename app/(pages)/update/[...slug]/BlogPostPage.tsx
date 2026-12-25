@@ -1,7 +1,6 @@
 'use client'
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { useParams } from 'next/navigation';
 import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
@@ -60,8 +59,13 @@ function collectFootnotes(markdown: string) {
 }
 
 
-export default function BlogPostPage() {
-  const { slug, lang } = useParams();
+type PostProps = {
+  slug: string;
+  lang?: string;
+  translations: string[];
+};
+
+export default function BlogPostPage({ slug, lang, translations }: PostProps) {
   const useBalancedLayout = true;
   const [content, setContent] = useState('');
   const [meta, setMeta] = useState(null);
@@ -76,7 +80,7 @@ export default function BlogPostPage() {
   useEffect(() => {
     async function fetchPost() {
       // Fetch markdown content from public folder
-      const contentResponse = await fetch(slug === "endless-rain" && (lang === "en" || lang === "trch") ? `/posts/endless-rain/${lang}.md` : `/posts/${slug}.md`);
+      const contentResponse = await fetch(`/posts/${slug}${lang ? `/${lang}` : ""}.md`);
       const markdownContent = await contentResponse.text();
 
       // Parse frontmatter using gray-matter
@@ -255,8 +259,26 @@ export default function BlogPostPage() {
           lang={slug === 'endless-rain' ? (lang === 'en' ? 'en' : lang === 'trch' ? 'zh-Hant' : 'zh-Hans') : undefined}
           data-post={slug}
         >
-          {slug === 'endless-rain' && <nav aria-label="Language" className="mb-6 flex flex-wrap gap-4 text-sm"><Link href="/update/endless-rain" hrefLang="zh-Hans" lang="zh-Hans" aria-current={!lang ? 'page' : undefined} className="underline underline-offset-4 hover:text-accent aria-[current=page]:decoration-accent aria-[current=page]:font-semibold">简体中文</Link><Link href="/update/endless-rain/trch" hrefLang="zh-Hant" lang="zh-Hant" aria-current={lang === 'trch' ? 'page' : undefined} className="underline underline-offset-4 hover:text-accent aria-[current=page]:decoration-accent aria-[current=page]:font-semibold">繁體中文</Link><Link href="/update/endless-rain/en" hrefLang="en" lang="en" aria-current={lang === 'en' ? 'page' : undefined} className="underline underline-offset-4 hover:text-accent aria-[current=page]:decoration-accent aria-[current=page]:font-semibold">English</Link></nav>}
-        {meta && (
+          {translations.length > 0 && (
+            <nav aria-label="Language" className="mb-6 flex flex-wrap gap-4 text-sm">
+              {["", ...translations].map(code => {
+                const locale = code === "en" ? "en" : code === "trch" ? "zh-Hant" : "zh-Hans";
+                return (
+                  <Link
+                    key={locale}
+                    href={`/update/${slug}/${code ? code + "/" : ""}`}
+                    hrefLang={locale}
+                    lang={locale}
+                    aria-current={code === (lang ?? "") ? "page" : undefined}
+                    className="underline underline-offset-4 hover:text-accent aria-[current=page]:decoration-accent aria-[current=page]:font-semibold"
+                  >
+                    {code === "en" ? "English" : code === "trch" ? "繁體中文" : "简体中文"}
+                  </Link>
+                );
+              })}
+            </nav>
+          )}
+          {meta && (
             <div className="mb-6 sm:mb-8">
               <h1 className="text-2xl sm:text-3xl md:text-4xl heading-font font-medium tracking-[-0.015em] mb-3 sm:mb-4">{meta.title}</h1>
               {meta.subtitle && (
